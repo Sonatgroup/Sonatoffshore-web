@@ -5,18 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Register your interest in the Sonat Offshore talent pool for upcoming offshore operations, capital projects and asset integrity roles." />
     <title>Join the Talent Pool | SONAT Offshore</title>
-    <link rel="canonical" href="https://sonat-offshore.pages.dev/apply-career.html" />
+    <link rel="canonical" href="https://www.sonatoffshore.com/apply-career.html" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="SONAT Offshore" />
     <meta property="og:title" content="Join the Talent Pool | SONAT Offshore" />
     <meta property="og:description" content="Register your interest in the Sonat Offshore talent pool for upcoming offshore operations, capital projects and asset integrity roles." />
-    <meta property="og:url" content="https://sonat-offshore.pages.dev/apply-career.html" />
-    <meta property="og:image" content="https://sonat-offshore.pages.dev/assets/hero-rig.png" />
+    <meta property="og:url" content="https://www.sonatoffshore.com/apply-career.html" />
+    <meta property="og:image" content="https://www.sonatoffshore.com/assets/hero-rig.png" />
     <meta property="og:image:alt" content="Offshore drilling rig at sea" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Join the Talent Pool | SONAT Offshore" />
     <meta name="twitter:description" content="Register your interest in the Sonat Offshore talent pool for upcoming offshore operations, capital projects and asset integrity roles." />
-    <meta name="twitter:image" content="https://sonat-offshore.pages.dev/assets/hero-rig.png" />
+    <meta name="twitter:image" content="https://www.sonatoffshore.com/assets/hero-rig.png" />
     <link rel="preload" href="fonts/inter-semibold.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="preload" href="fonts/ibm-plex-sans-regular.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -45,15 +45,16 @@
             <p class="career-application__context">Share your background, availability, and offshore experience. We review every profile personally and will contact you when a role matches your discipline.</p>
           </div>
 
-          <form id="talent-pool-form" class="career-application__form" data-confirmation="Thank you — you’re in the Sonat talent pool. We’ll be in touch when a role matches your profile.">
+          <form id="talent-pool-form" class="career-application__form" data-email-form="career" data-confirmation="Thank you — you’re in the Sonat talent pool. We’ll be in touch when a role matches your profile.">
             <div class="career-application__form-heading"><h2>Talent Pool Registration</h2><p>Complete your details. Fields marked * are required.</p></div>
             <div class="career-application__fields">
               <label>Full Name*<input name="name" type="text" placeholder="John Doe" autocomplete="name" required /></label>
               <label>Email *<input name="email" type="email" placeholder="email@domain.com" autocomplete="email" required /></label>
               <label>Phone no.*<input name="phone" type="tel" placeholder="0111 222 2345" autocomplete="tel" required /></label>
-              <label>Nationality<input name="nationality" type="text" placeholder="Your nationality" autocomplete="country-name" /></label>
+              <label>Nationality<select name="nationality" autocomplete="country-name"><option value="" selected>Select a country</option></select></label>
               <label>Years of Offshore Experience<input name="experience" type="number" min="0" placeholder="e.g. 12" /></label>
-              <label>Current position &amp; company<input name="current-position" type="text" placeholder="Role, Company" /></label>
+              <label>Current position<input name="current-position" type="text" placeholder="Your current role" autocomplete="organization-title" /></label>
+              <label>Current company<input name="current-company" type="text" placeholder="Your current company" autocomplete="organization" /></label>
               <label>Discipline<select name="discipline" required><option value="" selected disabled>Select a discipline</option><option>Rig Operations</option><option>Project Management</option><option>Asset Integrity &amp; Maintenance</option><option>Subsea / BOP</option><option>Inspection &amp; Surveys</option><option>Project Controls</option><option>HSE</option><option>Other</option></select></label>
               <fieldset class="career-application__field-group">
                 <legend>Rig classes worked</legend>
@@ -69,7 +70,7 @@
               <label>Upload Certificates (optional · multiple)<span class="career-application__upload"><span>CLICK TO UPLOAD CERTIFICATION AND DOCUMENTS</span><img src="assets/career-application-upload.svg" width="24" height="24" alt="" /><input name="certificates" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,application/pdf" multiple /></span></label>
               <label class="career-application__consent"><input name="consent" type="checkbox" required /><span>I consent to Sonat Offshore storing and processing my details for recruitment purposes.</span></label>
             </div>
-            <button class="career-application__submit" type="button">Submit Application</button>
+            <button class="career-application__submit" type="submit">Submit Application</button>
             <p class="career-application__success" role="status" hidden>Thank you — you’re in the Sonat talent pool. We’ll be in touch when a role matches your profile.</p>
           </form>
         </div>
