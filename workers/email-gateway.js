@@ -1,12 +1,13 @@
 const INBOX = "info@sonatoffshore.com";
+const CAREERS_INBOX = "careers@sonatoffshore.com";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const SUBJECTS = new Set([
-  "Website intro call request",
-  "Website contact enquiry",
-  "AssetOS information request",
-  "ProjectOS information request",
-  "SONAT Offshore newsletter signup",
-  "Career talent pool application",
+const SUBJECT_RECIPIENTS = new Map([
+  ["Website intro call request", INBOX],
+  ["Website contact enquiry", INBOX],
+  ["AssetOS information request", INBOX],
+  ["ProjectOS information request", INBOX],
+  ["SONAT Offshore newsletter signup", INBOX],
+  ["Career talent pool application", CAREERS_INBOX],
 ]);
 const MAX_MESSAGE_BYTES = 24 * 1024 * 1024;
 const MAX_ATTACHMENT_BYTES = 15 * 1024 * 1024;
@@ -42,8 +43,9 @@ export default {
 
     const replyTo = String(message.replyTo || "").trim();
     const subject = String(message.subject || "");
+    const recipient = SUBJECT_RECIPIENTS.get(subject);
     const text = String(message.text || "").slice(0, 10_000);
-    if (!EMAIL_RE.test(replyTo) || !SUBJECTS.has(subject) || !text) {
+    if (!EMAIL_RE.test(replyTo) || !recipient || message.to !== recipient || !text) {
       return response({ ok: false }, 400);
     }
     const attachments = Array.isArray(message.attachments) ? message.attachments : [];
@@ -66,7 +68,7 @@ export default {
     try {
       await env.EMAIL.send({
         from: "info@sonatoffshore.com",
-        to: INBOX,
+        to: recipient,
         replyTo,
         subject,
         text,

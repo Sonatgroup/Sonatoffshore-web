@@ -1,4 +1,5 @@
 const INBOX = "info@sonatoffshore.com";
+const CAREERS_INBOX = "careers@sonatoffshore.com";
 const MAX_BODY_BYTES = 12_000;
 const MAX_APPLICATION_BYTES = 15 * 1024 * 1024;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -39,6 +40,7 @@ const formDefinitions = {
     fields: ["name", "email", "phone", "nationality", "experience", "current-position", "current-company", "discipline", "availability", "cover-note", "rig-classes"],
     required: ["name", "email", "phone"],
     subject: "Career talent pool application",
+    recipient: CAREERS_INBOX,
     consent: true,
   },
 };
@@ -235,7 +237,7 @@ export async function onRequestPost({ request, env }) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        to: INBOX,
+        to: definition.recipient || INBOX,
         replyTo: values.email,
         subject: definition.subject,
         text: lines.join("\n"),
