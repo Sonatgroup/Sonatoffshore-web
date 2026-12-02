@@ -5,5 +5,5 @@ workers_dev = false
 
 [[send_email]]
 name = "EMAIL"
-destination_address = "info@sonatoffshore.com"
+allowed_destination_addresses = ["info@sonatoffshore.com", "careers@sonatoffshore.com"]
 allowed_sender_addresses = ["info@sonatoffshore.com"]
