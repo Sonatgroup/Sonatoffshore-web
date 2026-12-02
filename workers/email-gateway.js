@@ -80,8 +80,9 @@ export default {
         })) } : {}),
       });
     } catch (error) {
-      console.error("Email Service send failed:", error?.code || "unknown");
-      return response({ ok: false }, 502);
+      const code = error?.code || "unknown";
+      console.error("Email Service send failed:", code, error?.message || "unknown");
+      return response({ ok: false, code }, 502);
     }
 
     return response({ ok: true });

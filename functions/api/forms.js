@@ -214,8 +214,10 @@ export async function onRequestPost({ request, env }) {
   }
 
   if (!env.EMAIL_SERVICE) {
-    return json({ ok: false, message: "Email delivery is not configured yet." }, 503);
+    const fallbackAddress = definition.recipient === "careers@sonatoffshore.com" ? "careers@sonatoffshore.com" : "info@sonatoffshore.com";
+    return json({ ok: false, message: `Email delivery is not configured yet. Please email ${fallbackAddress}.` }, 503);
   }
+  const fallbackAddress = definition.recipient === "careers@sonatoffshore.com" ? "careers@sonatoffshore.com" : "info@sonatoffshore.com";
 
   const lines = [definition.label, ""];
   for (const field of definition.fields) {
@@ -244,10 +246,15 @@ export async function onRequestPost({ request, env }) {
         ...(attachments.length ? { attachments } : {}),
       }),
     });
-    if (!delivery.ok) throw new Error("Email service rejected the message");
+    if (!delivery.ok) {
+      const details = await delivery.json().catch(() => ({}));
+      const code = clean(details.code, 80) || `HTTP_${delivery.status}`;
+      console.error("SONAT form email delivery failed:", code);
+      return json({ ok: false, message: `We could not send your request right now. Please try again or email ${fallbackAddress}.` }, 502);
+    }
   } catch (error) {
     console.error("SONAT form email delivery failed:", error?.message || "unknown");
-    return json({ ok: false, message: "We could not send your request right now. Please try again or email info@sonatoffshore.com." }, 502);
+    return json({ ok: false, message: `We could not send your request right now. Please try again or email ${fallbackAddress}.` }, 502);
   }
 
   return json({ ok: true, message: "Thank you. Your information has been sent to SONAT Offshore." });

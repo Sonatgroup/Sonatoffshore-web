@@ -135,6 +135,13 @@
         ...(type === "career" ? {} : { headers: { "Content-Type": "application/json" } }),
         body: type === "career" ? data : JSON.stringify(payload),
       });
+      const contentType = (response.headers.get("content-type") || "").toLowerCase();
+      if (!contentType.includes("application/json")) {
+        const fallbackAddress = type === "career" ? "careers@sonatoffshore.com" : "info@sonatoffshore.com";
+        throw new Error(response.ok
+          ? "The form service returned an unexpected response. Please try again."
+          : `The form could not be submitted (HTTP ${response.status}). Please try again or email ${fallbackAddress}.`);
+      }
       const result = await response.json();
       if (!response.ok || !result.ok) throw new Error(result.message || "Unable to send your information.");
       status.dataset.state = "success";
