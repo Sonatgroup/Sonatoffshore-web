@@ -97,10 +97,10 @@ function renderInline(block) {
   }).join('')
 }
 
-function portableTextHtml(blocks, contents) {
+function tableOfContentsKey(value) { return String(value || '').replace(/^\s*\d+\s*[.)-]?\s*/, '').trim().toLowerCase() } function portableTextHtml(blocks, contents) {
   const tocByTitle = new Map()
   for (const item of contents) {
-    const key = String(item.title || '').toLowerCase()
+    const key = tableOfContentsKey(item.title)
     const items = tocByTitle.get(key) || []
     items.push(item.anchor || slugify(item.title))
     tocByTitle.set(key, items)
@@ -135,7 +135,7 @@ function portableTextHtml(blocks, contents) {
     if (style === 'h2') {
       closeList()
       flush()
-      const matches = tocByTitle.get(text.toLowerCase()) || []
+      const matches = tocByTitle.get(tableOfContentsKey(text)) || []
       const id = matches.shift() || slugify(text)
       current = {html: `<h2 id="${escapeHtml(id)}">${inline}</h2>`}
       continue
