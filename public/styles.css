@@ -103,7 +103,7 @@ a {
   border-radius: var(--radius-hero);
   background-image:
     linear-gradient(rgba(4, 31, 53, 0.12), rgba(4, 31, 53, 0.12)),
-    url("assets/hero-rig-4k.jpg");
+    url("assets/hero-rig-steady-4k.jpg");
   background-position: center;
   background-size: cover;
 }
