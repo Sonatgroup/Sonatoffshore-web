@@ -8116,3 +8116,36 @@ form button[disabled] {
   cursor: wait;
   opacity: 0.7;
 }
+
+/* 14 Dec 2026: the workflow grid now holds six cards. On tablets (two columns) the last card
+   only spans the full row when the number of cards is odd. */
+@media (min-width: 641px) and (max-width: 1100px) {
+  .assetos-workflow-card:last-child:nth-child(even) {
+    grid-column: auto;
+  }
+}
+
+/* 14 Dec 2026: let the picture set the height of its box in the navy cards. The fixed 440 px
+   minimum left an empty grey strip under the picture on laptop-size screens. */
+@media (min-width: 641px) {
+  .assetos-onboarding__visual {
+    min-height: 0;
+  }
+}
+
+/* 14 Dec 2026: show the whole tour video. "cover" cut off the left and right edges (the chapter
+   label and part of the screen) on windows narrower than about 1900 px, and the top and bottom on
+   wider ones. */
+.assetos-tour__video {
+  height: auto;
+  max-height: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+
+@media (min-width: 1101px) {
+  .assetos-tour__player-card,
+  .assetos-tour__chapters-card {
+    height: clamp(500px, 37vw, 980px);
+  }
+}
