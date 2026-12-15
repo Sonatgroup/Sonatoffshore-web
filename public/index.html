@@ -28,15 +28,18 @@
       type="font/ttf"
       crossorigin
     />
-    <link rel="preload" href="assets/hero-rig.png" as="image" type="image/png" />
+    <link rel="preload" href="assets/hero-rig-4k.jpg" as="image" type="image/jpeg" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <link rel="stylesheet" href="styles.css?v=home-mobile-contact-detail-spacing" />
+    <link rel="stylesheet" href="styles.css?v=home-video-15-dec-2026" />
     <script src="navigation.js" defer></script>
   </head>
   <body>
     <main>
       <section id="home" class="hero" aria-labelledby="hero-title" data-node-id="234:8257">
         <div class="hero__image" data-node-id="234:8258">
+          <div class="hero__motion" aria-hidden="true">
+            <video data-src="https://media.sonatoffshore.com/Home-Rig-Tow_15-Dec-2026.mp4" data-src-small="https://media.sonatoffshore.com/Home-Rig-Tow_15-Dec-2026_phone.mp4" width="2560" height="1440" muted loop playsinline preload="none" tabindex="-1"></video>
+          </div>
           <header class="site-header" data-node-id="234:8442">
             <nav class="site-nav" aria-label="Primary navigation" data-node-id="234:8443">
               <a class="site-logo" href="#home" aria-label="SONAT Offshore home" data-node-id="234:8445">
@@ -584,5 +587,34 @@
       </footer>
     </main>
       <script src="forms.js" defer></script>
+    <script>
+      /* Home page video: the photo shows first, the silent loop fades in once it can play.
+         It stays off for visitors who turned motion off or are saving data. */
+      (function () {
+        const layer = document.querySelector(".hero__motion");
+        const video = layer && layer.querySelector("video");
+        const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const saving = navigator.connection && navigator.connection.saveData;
+        if (!video || still.matches || saving) return;
+
+        const start = () => {
+          video.muted = true;
+          video.src = window.innerWidth < 768 ? video.dataset.srcSmall : video.dataset.src;
+          video.addEventListener("playing", () => layer.classList.add("hero__motion--on"), { once: true });
+          new IntersectionObserver(([hero]) => {
+            if (hero.isIntersecting && !still.matches) video.play().catch(() => {});
+            else video.pause();
+          }).observe(layer);
+        };
+
+        if (document.readyState === "complete") start();
+        else window.addEventListener("load", start, { once: true });
+        still.addEventListener("change", () => {
+          layer.classList.toggle("hero__motion--on", !still.matches);
+          if (still.matches) video.pause();
+          else video.play().catch(() => {});
+        });
+      })();
+    </script>
   </body>
 </html>
